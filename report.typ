@@ -42,57 +42,60 @@
 
 In the current era of ubiquitous digitization, the paradigm of identity management has shifted from traditional knowledge-based and token-based systems toward biometric solutions. Biometrics, defined as the automated recognition of individuals based on their physiological and behavioral characteristics, offers a robust framework for establishing a singular link between a digital identity and a physical person. This technological evolution is driven by the search for increased security, non-repudiation, and enhanced user convenience in critical infrastructure and mobile ecosystems.
 
-However, as biometric deployments proliferate, so does the sophistication of adversarial strategies. The security of a biometric system is not merely a function of its recognition accuracy—quantified by False Match Rates (FMR) and False Non-Match Rates (FNMR)—but also its resilience against Presentation Attacks (PAs). These attacks involve the use of biometric artifacts to subvert the system's intended policy by impersonating a legitimate user or obfuscating one's own identity.
+However, as biometric deployments multiply, so does the refinement of adversarial strategies. The security of a biometric system is not merely an accurate recognition functionality, quantified by False Match Rates (FMR) and False Non-Match Rates (FNMR), but also its resilience against Presentation Attacks (PAs). These attacks involve the use of biometric artifacts to subvert the system's policy by impersonating a legitimate user or obfuscating one's own identity.
 
-This report documents a formal evaluation of the robustness of a specific biometric modality. Following the international standards for scenario evaluation, this study characterizes the system's susceptibility to physical artifacts. By analyzing the interaction between the capture device and external stimuli, we evaluate the effectiveness of Liveness Detection (LD) mechanisms. The methodology adheres to a structured framework comprising subject-level demographic analysis and trial-level performance metrics, aiming to provide a comprehensive assessment of the system's defensive posture within an academic framework.
+This report documents a formal evaluation of the robustness of a specific biometric modality that characterizes the system's susceptibility to physical artifacts. By analyzing the interaction between the capture device and external stimuli, it is evaluated the effectiveness of liveness detection mechanisms. The methodology adheres to a structured framework comprising subject-level analysis and trial-level performance metrics, aiming to provide a comprehensive assessment of the system's defensive posture.
 
 = Biometric Mode and Attack Description
   == Fingerprint Biometrics and Selected Capture Device
   
-  Fingerprint recognition remains one of the most widely deployed physiological biometric modalities due to its high entropy and the permanence of the epidermal ridge patterns. From a morphological perspective, a fingerprint is characterized by a system of ridges and valleys that form unique patterns. Following the taxonomy established by Galton, these patterns are broadly categorized into loops, whorls, and arches, which provide the first level of classification (Class Level). 
+  Fingerprint recognition remains one of the most widely deployed physiological biometric modalities due to its high entropy and the permanence of the epidermal ridge patterns. A fingerprint is characterized by a system of ridges and valleys that form unique patterns. These patterns are broadly categorized into loops, whorls, and arches, which provide the first level of classification. 
   
-  At a more granular level (Point Level), the uniqueness of the trait is derived from minutiae—local ridge discontinuities such as endings and bifurcations. The high spatial frequency of these features allows for a high degree of freedom, enabling the system to achieve low False Match Rates (FMR) even in large-scale deployments.
+  At a more granular level, the uniqueness of the trait is derived from minutiae ridge discontinuities such as endings and bifurcations. The high spatial frequency of these features allows for a high degree of freedom, enabling the system to achieve low False Match Rates (FMR) even in large-scale deployments.
   
-  The capture device utilized in this evaluation is the integrated Touch ID sensor of a MacBook Air M1 (2020). Technically, this device employs a high-resolution capacitive sensing architecture. Unlike optical sensors that capture a visual representation of the surface, this capacitive sensor measures the electrical potential difference between the sensor plate and the ridges of the skin. The valleys, being further from the sensor surface, result in a different capacitance, allowing the system to reconstruct a high-definition mathematical representation of the fingerprint. This device is further reinforced by a "Secure Enclave" coprocessor, which performs the matching and template storage in an isolated hardware environment to ensure end-to-end security and privacy.
+  The capture device utilized in this evaluation is the integrated Touch ID sensor of a MacBook Air M2 (2022). This device employs a high-resolution capacitive sensing architecture. Unlike optical sensors that capture a visual representation of the surface, this capacitive sensor measures the electrical potential difference between the sensor plate and the ridges of the skin. The valleys, being further from the sensor surface, result in a different capacitance, allowing the system to reconstruct a high-definition representation of the fingerprint.
   
   == Description of the Presentation Attack
   
-  The integrity of a biometric system is fundamentally challenged by the Presentation Attack (PA), defined as the submission of a Presentation Attack Instrument (PAI) to the biometric capture system. In this evaluation, the attack is categorized as a "Physical Interaction" or "Pure Presentation Attack," where an artificial replica of the authorized user’s fingerprint is presented to the MacBook's Touch ID sensor.
+  The integrity of a biometric system is fundamentally challenged by the Presentation Attack (PA), the submission of a Presentation Attack Instrument (PAI) to the biometric capture system. In this evaluation, the attack is categorized as a physical interaction or pure Presentation Attack, where an artificial replica of the authorized user's fingerprint is presented to the device's Touch ID sensor.
 
-	The PAI used in this study is a synthetic artifact created through a "Collaborative Attack" (or "Known-Subject Attack"). The process involves the voluntary cooperation of the subject to create a negative mould using a high-fidelity silicone-based material (e.g., Siligum). This mould serves as the template for the final PAI, which is cast using conductive materials. 
+	The PAI used in this study is a synthetic artifact created through a collaborative attack. The process involves the voluntary cooperation of the subject to create a negative mould using a high-fidelity silicone-based material, Siligum. This mould serves as the template for the final PAI. 
 
-	Given the capacitive nature of the M1 Touch ID sensor, the PAI must not only replicate the spatial geometry of the ridges but also mimic the electrical conductivity of human skin. Therefore, the artifact is treated with a thin layer of graphite or high-moisture gelatin to ensure the capacitive discharge required by the sensor is triggered. The attack seeks to exploit potential vulnerabilities in the system’s Liveness Detection (LD) or Spoof Detection algorithms, which are intended to differentiate between the complex dielectric properties of living tissue and the static properties of synthetic polymers.
+	Given the capacitive nature of the Touch ID sensor, the PAI must not only replicate the spatial geometry of the ridges but also mimic the electrical conductivity of human skin to ensure the capacitive discharge required by the sensor to be triggered. The attack seeks to exploit potential vulnerabilities in the system's liveness detection or spoof detection algorithms, which are intended to differentiate from the properties of living tissue.
   
 = Evaluation Methodology
 
-The assessment of biometric robustness within this research framework is conducted through a structured "Scenario Evaluation." This methodology is designed to empirically determine the vulnerability of the biometric capture system—specifically the MacBook Air M1 capacitive sensor—against physical Presentation Attacks (PAs). By adhering to standardized evaluation protocols, we ensure that the metrics derived (such as APCER and BPCER) are both reproducible and statistically significant within the context of fingerprint-based identity management.
+The assessment of biometric robustness within this research is conducted through a structured scenario evaluation. This methodology is designed to determine the vulnerability of the biometric capture system, specifically the Touch ID capacitive sensor, against physical PAs.
 
   == Overall View of the Scenario Evaluation
   
-  To maintain high granularity and capture the stochastic nature of biometric interactions, this evaluation adopts a hierarchical organizational structure. Departing from linear models, this research utilizes an alternative path that prioritizes the interaction between the individual subject and the diverse array of attack settings. The hierarchy is defined as follows:
-  
+  To maintain granularity, this evaluation adopts a hierarchical organizational structure. This research utilizes a path that prioritizes the interaction between the diverse array of attack settings and the individual subject:
+ 
+ //TODO: Make own diagram
   #figure(
-	  image("images/overall-view.png", width: 30%),
+	  image("images/overall-view.png", width: 27%),
 	  caption: "Evaluation elements hierarchical relantionship",
 	)
   
-  In this paradigm, a *TEST* represents the global evaluation of a single biometric modality (fingerprint) on a specific hardware interface. Within each test, a cohort of *SUBJECTS* is established. For each subject, multiple *SETTINGS* are developed—encompassing both "Bona Fide" (legitimate) presentations and "Presentation Attack Instruments" (PAIs) constructed from varying synthetic materials. Each setting is then evaluated through a series of *TRIALS*, which are composed of individual *ATTEMPTS*. This multi-layered approach allows for the isolation of variables such as skin condition, material conductivity, and sensor sensitivity.
+  A *TEST* represents the global evaluation of a single biometric modality (fingerprint) on a specific hardware interface. Within each test, multiple *SETTINGS* are developed—encompassing both bona fide (legitimate) presentations and PAIs constructed from varying synthetic materials. For each setting, a cohort of *SUBJECTS* is established. Each subject is then evaluated through a series of *TRIALS* composed of individual *ATTEMPTS*. This multi-layered approach allows for the isolation of variables such as skin condition, material conductivity, and sensor sensitivity.
   
   == TEST-level Process
   
-  The TEST level serves as the experimental container for evaluating the robustness of the biometric system against unauthorized access. The objective is to characterize the behavior of the MacBook Air M1’s Touch ID when presented with both legitimate traits and fraudulent artifacts.
+  The TEST level serves as the experimental container for evaluating the robustness of the biometric system against unauthorized access. The objective is to characterize the behavior of Touch ID sensor when presented with both legitimate traits and fraudulent artifacts.
   
+  //TODO: Make own diagram
   #figure(
 	  image("images/test-level.png", width: 80%),
 	  caption: "TEST-level process flowchart",
 	)
   
-  At this level, the environmental conditions are standardized to minimize external noise. For fingerprint biometrics, this involves maintaining a consistent ambient temperature and humidity, as these factors significantly influence the dielectric properties of the finger-sensor interface. The test is considered complete only after all defined subjects have interacted with all prescribed attack settings, providing a holistic view of the system’s defensive posture against spoofing attempts.
+  For fingerprint biometrics, this involves maintaining a consistent ambient (temperature and humidity), as these factors significantly influence the finger-sensor interface. The test is considered complete only after all defined settings have interacted with all prescribed subjects, providing a view of the system's defensive posture against spoofing attempts.
   
   == SUBJECT-level Process
   
-  The SUBJECT level focuses on the enrollment and characterization of the individuals participating in the evaluation. This process is bifurcated into two distinct phases: Enrollment and Bona Fide data collection.
+  The SUBJECT level focuses on the enrollment and characterization of the individuals participating in the evaluation. This process is bifurcated into two distinct phases, enrollment and bona fide data collection.
   
+  //TODO: Make own diagram
   #figure(
 	  image("images/subject-level.png", width: 80%),
 	  caption: "SUBJECT-level process flowchart",
@@ -108,6 +111,7 @@ The assessment of biometric robustness within this research framework is conduct
   2. *Waiting Time*: A mandatory interval between attempts to allow the capacitive sensor to reset its electrical state.
   3. *MIN_TRIALS*: A threshold of $N$ minimum trials per fingerprint in a test, where $N$ equals 10.
   
+  //TODO: Make own diagram
   #figure(
 	  image("images/trials-level.png", width: 80%),
 	  caption: "TRIAL-level process flowchart",
