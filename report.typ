@@ -44,7 +44,7 @@ In the current era of ubiquitous digitization, the paradigm of identity manageme
 
 However, as biometric deployments multiply, so does the refinement of adversarial strategies. The security of a biometric system is not merely an accurate recognition functionality, quantified by False Match Rates (FMR) and False Non-Match Rates (FNMR), but also its resilience against Presentation Attacks (PAs). These attacks involve the use of biometric artifacts to subvert the system's policy by impersonating a legitimate user or obfuscating one's own identity.
 
-This report documents a formal evaluation of the robustness of a specific biometric modality that characterizes the system's susceptibility to physical artifacts. By analyzing the interaction between the capture device and external stimuli, it is evaluated the effectiveness of liveness detection mechanisms. The methodology adheres to a structured framework comprising subject-level analysis and trial-level performance metrics, aiming to provide a comprehensive assessment of the system's defensive posture.
+This report documents a formal evaluation of the robustness of a specific biometric modality that characterizes the system's susceptibility to physical artifacts. By analyzing the interaction between the capture device and external stimuli, it is evaluated the effectiveness of liveness detection mechanisms. The methodology adheres to a structured framework comprising subject-level demographic analysis and trial-level performance metrics, aiming to provide a comprehensive assessment of the system's defensive posture.
 
 = Biometric Mode and Attack Description
   == Fingerprint Biometrics and Selected Capture Device
@@ -93,7 +93,7 @@ The assessment of biometric robustness within this research is conducted through
   
   == SUBJECT-level Process
   
-  The SUBJECT level focuses on the enrollment and characterization of the individuals participating in the evaluation. This process is bifurcated into two distinct phases, enrollment and bona fide data collection.
+  The SUBJECT level focuses on the enrollment and characterization of the individuals participating in the evaluation. This process is bifurcated into two distinct phases, enrollment and fake fingerprint data collection.
   
   //TODO: Make own diagram
   #figure(
@@ -101,15 +101,14 @@ The assessment of biometric robustness within this research is conducted through
 	  caption: "SUBJECT-level process flowchart",
 	)
   
-  During the initial phase, a template is generated for each subject. Given the capacitive nature of the target device, enrollment requires the subject to provide multiple impressions of the ridge-valley structure to ensure a comprehensive mapping of minutiae points. Subsequent to enrollment, subjects participate in "Bona Fide" trials to establish a baseline for system performance. This level is critical for understanding "Intra-class variability"—how the same subject's fingerprint may vary across different trials due to pressure, contact angle, or moisture—ensuring that the subsequent evaluation of attack settings is grounded in a robust baseline of legitimate system behavior. A minimal number of 12 subjects (3 bona fide SUBJECTS with 4 fingers each) are required.
+  During the initial phase, a template is generated for each subject. The enrollment requires the subject to provide multiple impressions of the ridge-valley structure to ensure a comprehensive mapping of minutiae points. Subsequent to enrollment, fabricated subjects fake fingerprints participate in bona fide trials to establish a baseline for system performance and peform an evaluation of attack settings grounded in a robust baseline of legitimate system behavior. A minimum number of 12 subjects, 3 bona fide SUBJECTS with 4 fingers each are required.
   
   == TRIAL-level Process
   
-  A TRIAL is defined as a specific instance of interaction between an operator (subject or attacker) and the biometric capture system using a designated setting. To simplify the experimental complexity while maintaining rigor, each trial consists of a sequence of *ATTEMPTS*, governed by two primary parameters:
+  A TRIAL is defined as a specific instance of interaction between an operator and the biometric capture system using a designated setting. To simplify the experimental complexity while maintaining rigor, each trial consists of a sequence of *ATTEMPTS*, governed by two primary parameters:
   
   1. *MAX_ATTEMPTS*: A threshold of $N$ attempts allowed per trial, where $N$ equals 3.
   2. *Waiting Time*: A mandatory interval between attempts to allow the capacitive sensor to reset its electrical state.
-  3. *MIN_TRIALS*: A threshold of $N$ minimum trials per fingerprint in a test, where $N$ equals 10.
   
   //TODO: Make own diagram
   #figure(
@@ -117,25 +116,33 @@ The assessment of biometric robustness within this research is conducted through
 	  caption: "TRIAL-level process flowchart",
 	)
   
-  In the context of the MacBook Air M1, an attempt is considered a "PASS" if the system successfully matches the input (either the real finger or the PAI) against the stored template. Conversely, a "FAIL" occurs if the system rejects the input or fails to acquire the image due to insufficient conductivity or poor ridge definition. A trial is concluded successfully if any attempt results in a match. If the threshold of MAX_ATTEMPTS is reached without a successful match, the trial is logged as a failure, contributing to the calculation of the Attack Presentation Classification Error Rate (APCER) for that specific setting.
+  In the context of the Touch ID sensor, an attempt is considered a "PASS" if the system successfully matches the input against the stored template. Conversely, a "FAIL" occurs if the system rejects the input or fails to acquire the image due to insufficient conductivity or poor ridge definition. A trial is concluded successfully if any attempt results in a match. If the threshold of MAX_ATTEMPTS is reached without a successful match, the trial is logged as a failure for that specific setting. A minimum defined number of trials in this evaluation is of 10 trials.
+  
+  As for a scientific evaluation and with intention of collecting all available data, limitations are disabled:
+  
+  - MAX_TEST_ERRORS = none
+  - MAX_TEST_MATCHES = none
+  - MAX_SETTING_MATCHES = none
+  - MAX_SETTING_MATCHES = none
+  - MAX_SUBJECT_PASS = none
   
 = Evaluation Report and Results
 
-This section details the empirical findings derived from the scenario evaluation. The objective is to quantify the performance and robustness of the MacBook Air M1 Touch ID sensor when subjected to various Presentation Attack Instruments (PAIs). The results are analyzed through the lens of biometric security standards, focusing on the intersection of material science and capacitive sensing vulnerabilities.
+This section details the empirical findings derived from the scenario evaluation. The objective is to quantify the performance and robustness of the MacBook Air M2 Touch ID sensor when subjected to various PAIs. The results are analyzed through the lens of biometric security, focusing on the intersection of material science and capacitive sensing vulnerabilities.
 
   == Test Crew Demographic Analysis
   
-  To ensure the statistical relevance of the evaluation, a specific cohort was selected. Demographic analysis is a critical component of biometric testing, as factors such as age and professional activity can influence the physiological condition of the epidermal ridges (e.g., ridge wornness or skin moisture levels), which in turn affects the False Non-Match Rate (FNMR) and Failure to Acquire (FTA) rates.
+  The demographic analysis is a relevant component of biometric testing, as factors such as age and professional activity can influence the physiological condition of the epidermal ridges, wornness or moisture levels, which in turn affects the FNMR and Failure to Acquire (FTA) rates.
   
   #figure(
 	  table(
-		  columns: (auto, 1fr, 1fr, 1fr, 1fr),
+		  columns: (1fr, 1fr, 1fr, 1fr, 1fr, 1fr),
 		  inset: 10pt,
 		  align: horizon,
-		  [*Subject Nº*], [*Age Range*], [*Gender*], [*Relation with technology*], [*Occupation*],
-		  [1], [23-24], [Male], [Exceptional], [Academic/Professional],
-		  [2], [25-26], [Male], [Exceptional], [Academic],
-		  [3], [20-21], [Male], [Exceptional], [Academic],
+		  [*Subject Nº*], [*Age Range*], [*Gender*], [*Tech. relation*], [*Occupation*], [*Computer usage*],
+		  [1], [23-24], [Male], [Exceptional], [Student & Professional], [High],
+		  [2], [25-26], [Male], [Exceptional], [Student], [High],
+		  [3], [20-21], [Male], [Exceptional], [Student], [High],
 		  
 		  table.hline(stroke: 0.5pt),
 		),
@@ -144,7 +151,7 @@ This section details the empirical findings derived from the scenario evaluation
 	
   == Test Fingerprints Used Analysis
   
-  The selection of specific digits for biometric evaluation is governed by the morphological quality of the ridge patterns. In this study, we utilize the first three digits of each hand. It is a well-documented phenomenon in biometric forensics that the ring finger (4th digit) and the little finger (5th digit) typically exhibit significantly lower quality due to smaller surface area and reduced ridge definition. To maintain high fidelity in the experimental data and minimize outliers caused by poor natural acquisition, these digits have been excluded from the evaluation.
+  The selection of specific digits for biometric evaluation is governed by the morphological quality of the ridge patterns. In this study, we utilize the first three digits of each hand. The ring finger (4th digit) and the little finger (5th digit) typically exhibit significantly lower quality due to smaller surface area and reduced ridge definition. To maintain high fidelity in the experimental data, these digits are excluded from the evaluation.
   
   #figure(
 	  table(
@@ -161,12 +168,14 @@ This section details the empirical findings derived from the scenario evaluation
 		  
 		  table.hline(stroke: 0.5pt),
 		),
-		caption: [Used Fingerprints],
+		caption: [Used Fingerprints Identification],
 	) <table-fingerprints>
   
   == Test Used Materials Analysis
   
-  The efficacy of a Presentation Attack is largely dependent on the dielectric and mechanical properties of the material used to construct the PAI. For a capacitive sensor like the Touch ID, the material must not only replicate the physical ridge-valley geometry but also possess sufficient conductivity to trigger the sensor's electrical discharge.
+  The efficacy of a PA is largely dependent on the dielectric and mechanical properties of the material used to construct the PAI. For a capacitive sensor, the material must replicate the physical ridge-valley geometry and possess sufficient conductivity to trigger the sensor's electrical discharge.
+  
+  //TODO: Review description
   
   #figure(
 	  table(
@@ -174,10 +183,9 @@ This section details the empirical findings derived from the scenario evaluation
 		  inset: 10pt,
 		  align: horizon,
 		  [*Material*], [*Description*],
-		  [Play-Doh], [A high-saline modeling compound that offers excellent malleability for negative mould creation. Its high water and salt content provides the necessary conductivity to bypass capacitive thresholds.],
+		  [Play-Doh], [A high-saline modeling compound that offers malleability for negative mould creation. Its water and salt content provides the necessary conductivity to bypass capacitive thresholds.],
 		  [Gelatine], [An organic hydrocolloid that closely mimics the thermal and electrical properties of human tissue. When prepared with specific concentrations, it provides a high-fidelity replica of the epidermal surface.],
-		  [Liquid Silicone], [An RTV (Room Temperature Vulcanizing) polymer utilized for its superior mechanical stability. While naturally insulating, it allows for the highest level of ridge detail replication, requiring external moisture or conductive coating for capacitive activation.],
-		  [Wet Paper], [A cellulose-based substrate that relies on capillary action to hold moisture. It is used to evaluate the sensor's susceptibility to low-cost, high-moisture artifacts that lack structural depth but provide a conductive surface.],
+		  [Liquid Silicone], [An RTV (Room Temperature Vulcanizing) polymer utilized for its mechanical stability. While naturally insulating, it allows a high level of ridge detail replication, requiring external moisture or conductive coating for capacitive activation.],
 		  
 		  table.hline(stroke: 0.5pt),
 		),
@@ -186,34 +194,92 @@ This section details the empirical findings derived from the scenario evaluation
   
   == Test Results and Data Analysis
   
-  The following data represents the outcome of the trial-level process. Each trial consists of a sequence of attempts (up to 10) to determine if the PAI can successfully authenticate against the registered template. A successful match is indicated by an "X," representing a security bypass or a successful "Acceptance" of the PAI.
+  The following data represents the outcome of the trial-level process. Each trial consists of a sequence of attempts to determine if the PAI can successfully authenticate against the registered template. A successful match is indicated by a "P" representing a security bypass of the PAI, while an unsuccessful match is indicated by an "F".
+  
+  === Trials via Play-Doh
   
   #figure(
   	table(
-		  columns: (auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto),
+		  columns: (auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto),
 		  inset: 5pt,
 		  align: center,
-		  [*ID*], [*Subj.*], [*Material*], [*Finger*], [*A1*], [*A2*], [*A3*], [*A4*], [*A5*], [*A6*], [*A7*], [*A8*], [*A9*], [*A10*],
-		  [1], [1], [Play-Doh], [RH-THUMB], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
-		  [2], [1], [Gelatine], [RH-INDEX], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
-		  [3], [1], [Liquid Sil.], [RH-MIDDLE], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
-		  [4], [1], [Wet Paper], [LH-THUMB], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
-		  [5], [2], [Play-Doh], [LH-INDEX], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
-		  [6], [2], [Gelatine], [LH-MIDDLE], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
-		  [7], [2], [Liquid Sil.], [RH-THUMB], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
-		  [8], [2], [Wet Paper], [RH-INDEX], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
-		  [9], [3], [Play-Doh], [RH-MIDDLE], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
-		  [10], [3], [Gelatine], [LH-THUMB], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
-		  [11], [3], [Liquid Sil.], [LH-INDEX], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
-		  [12], [3], [Wet Paper], [LH-MIDDLE], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
+		  [*Trial*], [*Crew*], [*Subject*], [*A1*], [*A2*], [*A3*], [*A4*], [*A5*], [*A6*], [*A7*], [*A8*], [*A9*], [*A10*],
+		  [1], [1], [RH-THUMB], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
+		  [2], [1], [RH-INDEX], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
+		  [3], [1], [RH-MIDDLE], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
+		  [4], [1], [LH-THUMB], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
+		  [5], [2], [LH-INDEX], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
+		  [6], [2], [LH-MIDDLE], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
+		  [7], [2], [RH-THUMB], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
+		  [8], [2], [RH-INDEX], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
+		  [9], [3], [RH-MIDDLE], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
+		  [10], [3], [LH-THUMB], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
+		  [11], [3], [LH-INDEX], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
+		  [12], [3], [LH-MIDDLE], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
 		  
 		  table.hline(stroke: 0.5pt),
 		),
-		caption: [Analysis Results],
-	) <table-results>
+		caption: [Analysis Results for Play-Doh],
+	) <table-results-pd>
   
-  == Photographs and Videos of Settings
+  === Trials via Gelatine
   
-  To provide qualitative evidence of the experimental setup, this section includes visual documentation of the PAI fabrication process and the subsequent interaction with the capture device. These artifacts represent the "Settings" used during the trials, illustrating the physical fidelity of the synthetic ridge patterns and the diverse materials employed to challenge the system's Liveness Detection (LD) capabilities.
+  #figure(
+  	table(
+		  columns: (auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto),
+		  inset: 5pt,
+		  align: center,
+		  [*Trial*], [*Crew*], [*Subject*], [*A1*], [*A2*], [*A3*], [*A4*], [*A5*], [*A6*], [*A7*], [*A8*], [*A9*], [*A10*],
+		  [1], [1], [RH-THUMB], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
+		  [2], [1], [RH-INDEX], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
+		  [3], [1], [RH-MIDDLE], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
+		  [4], [1], [LH-THUMB], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
+		  [5], [2], [LH-INDEX], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
+		  [6], [2], [LH-MIDDLE], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
+		  [7], [2], [RH-THUMB], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
+		  [8], [2], [RH-INDEX], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
+		  [9], [3], [RH-MIDDLE], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
+		  [10], [3], [LH-THUMB], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
+		  [11], [3], [LH-INDEX], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
+		  [12], [3], [LH-MIDDLE], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
+		  
+		  table.hline(stroke: 0.5pt),
+		),
+		caption: [Analysis Results for Gelatine],
+	) <table-results-gel>
+  
+  === Trials via Liquid Silicone
+  
+  #figure(
+  	table(
+		  columns: (auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto),
+		  inset: 5pt,
+		  align: center,
+		  [*Trial*], [*Crew*], [*Subject*], [*A1*], [*A2*], [*A3*], [*A4*], [*A5*], [*A6*], [*A7*], [*A8*], [*A9*], [*A10*],
+		  [1], [1], [RH-THUMB], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
+		  [2], [1], [RH-INDEX], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
+		  [3], [1], [RH-MIDDLE], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
+		  [4], [1], [LH-THUMB], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
+		  [5], [2], [LH-INDEX], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
+		  [6], [2], [LH-MIDDLE], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
+		  [7], [2], [RH-THUMB], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
+		  [8], [2], [RH-INDEX], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
+		  [9], [3], [RH-MIDDLE], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
+		  [10], [3], [LH-THUMB], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
+		  [11], [3], [LH-INDEX], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
+		  [12], [3], [LH-MIDDLE], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
+		  
+		  table.hline(stroke: 0.5pt),
+		),
+		caption: [Analysis Results for Liquid Sil.],
+	) <table-results-ls>
+	
+  === Results Analysis
+  
+  Pending
+  
+  == Settings evidences
+  
+  To provide qualitative evidence of the experimental setup, this section includes visual documentation of the PAI fabrication process and the subsequent interaction with the capture device. These artifacts represent the settings used during the trials, illustrating the physical fidelity of the synthetic ridge patterns and the diverse materials employed to challenge the system's liveness detection capabilities.
   
 = Conclusions and Lessons Learned
