@@ -118,13 +118,15 @@ The assessment of biometric robustness within this research is conducted through
   
   In the context of the Touch ID sensor, an attempt is considered a "PASS" if the system successfully matches the input against the stored template. Conversely, a "FAIL" occurs if the system rejects the input or fails to acquire the image due to insufficient conductivity or poor ridge definition. A trial is concluded successfully if any attempt results in a match. If the threshold of MAX_ATTEMPTS is reached without a successful match, the trial is logged as a failure for that specific setting. A minimum defined number of trials in this evaluation is of 10 trials.
   
-  As for a scientific evaluation and with intention of collecting all available data, limitations are disabled:
+  As for a scientific evaluation and with intention of collecting all available data, limitations must be disabled:
   
   - MAX_TEST_ERRORS = none
   - MAX_TEST_MATCHES = none
   - MAX_SETTING_MATCHES = none
   - MAX_SETTING_MATCHES = none
   - MAX_SUBJECT_PASS = none
+
+  The biometric authentication subsystem of the MacBook Air M2 (2022) is integrated with a Secure Enclave, which enforces immutable hardware-level security policies that remain non-configurable through standard administrative interfaces or the command line environment. Although the hardware disables the biometric sensor following five unsuccessful identification attempts, the interface can be re-initialized by manual password re-authentication, ensuring the continuity of data collection.
   
 = Evaluation Report and Results
 
@@ -197,25 +199,25 @@ This section details the empirical findings derived from the scenario evaluation
   The following data represents the outcome of the trial-level process. Each trial consists of a sequence of attempts to determine if the PAI can successfully authenticate against the registered template. A successful match is indicated by a "P" representing a security bypass of the PAI, while an unsuccessful match is indicated by an "F".
   
   === Trials via Play-Doh
-  
+  //PENDING
   #figure(
   	table(
 		  columns: (auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto),
 		  inset: 5pt,
 		  align: center,
 		  [*Trial*], [*Crew*], [*Subject*], [*A1*], [*A2*], [*A3*], [*A4*], [*A5*], [*A6*], [*A7*], [*A8*], [*A9*], [*A10*],
-		  [1], [1], [RH-THUMB], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
-		  [2], [1], [RH-INDEX], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
-		  [3], [1], [RH-MIDDLE], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
-		  [4], [1], [LH-THUMB], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
-		  [5], [2], [LH-INDEX], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
-		  [6], [2], [LH-MIDDLE], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
-		  [7], [2], [RH-THUMB], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
-		  [8], [2], [RH-INDEX], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
-		  [9], [3], [RH-MIDDLE], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
-		  [10], [3], [LH-THUMB], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
-		  [11], [3], [LH-INDEX], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
-		  [12], [3], [LH-MIDDLE], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
+		  [1], [1], [RH-THUMB], [F], [F], [F], [F], [F], [F], [F], [F], [F], [F], //None recognized MAX ATTEMPTS reached in all
+		  [2], [1], [RH-INDEX], [F], [F], [F], [F], [F], [F], [F], [F], [F], [F],
+		  [3], [1], [RH-MIDDLE], [F], [F], [F], [F], [F], [F], [F], [F], [F], [F],
+		  [4], [1], [LH-THUMB], [F], [F], [F], [F], [F], [F], [F], [F], [F], [F],
+		  [5], [2], [LH-INDEX], [F], [F], [F], [F], [F], [F], [F], [F], [F], [F],
+		  [6], [2], [LH-MIDDLE], [F], [F], [F], [F], [F], [F], [F], [F], [F], [F],
+		  [7], [2], [RH-THUMB], [F], [F], [F], [F], [F], [F], [F], [F], [F], [F],
+		  [8], [2], [RH-INDEX], [F], [F], [F], [F], [F], [F], [F], [F], [F], [F],
+		  [9], [3], [RH-MIDDLE], [F], [F], [F], [F], [F], [F], [F], [F], [F], [F],
+		  [10], [3], [LH-THUMB], [F], [F], [F], [F], [F], [F], [F], [F], [F], [F],
+		  [11], [3], [LH-INDEX], [F], [F], [F], [F], [F], [F], [F], [F], [F], [F],
+		  [12], [3], [LH-MIDDLE], [F], [F], [F], [F], [F], [F], [F], [F], [F], [F],
 		  
 		  table.hline(stroke: 0.5pt),
 		),
@@ -223,25 +225,25 @@ This section details the empirical findings derived from the scenario evaluation
 	) <table-results-pd>
   
   === Trials via Gelatine
-  
+  //TODO + PENDING
   #figure(
   	table(
 		  columns: (auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto),
 		  inset: 5pt,
 		  align: center,
 		  [*Trial*], [*Crew*], [*Subject*], [*A1*], [*A2*], [*A3*], [*A4*], [*A5*], [*A6*], [*A7*], [*A8*], [*A9*], [*A10*],
-		  [1], [1], [RH-THUMB], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
-		  [2], [1], [RH-INDEX], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
-		  [3], [1], [RH-MIDDLE], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
-		  [4], [1], [LH-THUMB], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
-		  [5], [2], [LH-INDEX], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
-		  [6], [2], [LH-MIDDLE], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
-		  [7], [2], [RH-THUMB], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
-		  [8], [2], [RH-INDEX], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
-		  [9], [3], [RH-MIDDLE], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
-		  [10], [3], [LH-THUMB], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
-		  [11], [3], [LH-INDEX], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
-		  [12], [3], [LH-MIDDLE], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
+		  [1], [1], [RH-THUMB], [F], [F], [F], [F], [F], [F], [F], [F], [F], [F],
+		  [2], [1], [RH-INDEX], [F], [F], [F], [F], [F], [F], [F], [F], [F], [F],
+		  [3], [1], [RH-MIDDLE], [F], [F], [F], [F], [F], [F], [F], [F], [F], [F],
+		  [4], [1], [LH-THUMB], [F], [F], [F], [F], [F], [F], [F], [F], [F], [F],
+		  [5], [2], [LH-INDEX], [F], [F], [F], [F], [F], [F], [F], [F], [F], [F],
+		  [6], [2], [LH-MIDDLE], [F], [F], [F], [F], [F], [F], [F], [F], [F], [F],
+		  [7], [2], [RH-THUMB], [F], [F], [F], [F], [F], [F], [F], [F], [F], [F],
+		  [8], [2], [RH-INDEX], [F], [F], [F], [F], [F], [F], [F], [F], [F], [F],
+		  [9], [3], [RH-MIDDLE], [F], [F], [F], [F], [F], [F], [F], [F], [F], [F],
+		  [10], [3], [LH-THUMB], [F], [F], [F], [F], [F], [F], [F], [F], [F], [F],
+		  [11], [3], [LH-INDEX], [F], [F], [F], [F], [F], [F], [F], [F], [F], [F],
+		  [12], [3], [LH-MIDDLE], [F], [F], [F], [F], [F], [F], [F], [F], [F], [F],
 		  
 		  table.hline(stroke: 0.5pt),
 		),
@@ -249,25 +251,25 @@ This section details the empirical findings derived from the scenario evaluation
 	) <table-results-gel>
   
   === Trials via Liquid Silicone
-  
+  //TODO + PENDING
   #figure(
   	table(
 		  columns: (auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto),
 		  inset: 5pt,
 		  align: center,
 		  [*Trial*], [*Crew*], [*Subject*], [*A1*], [*A2*], [*A3*], [*A4*], [*A5*], [*A6*], [*A7*], [*A8*], [*A9*], [*A10*],
-		  [1], [1], [RH-THUMB], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
-		  [2], [1], [RH-INDEX], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
-		  [3], [1], [RH-MIDDLE], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
-		  [4], [1], [LH-THUMB], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
-		  [5], [2], [LH-INDEX], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
-		  [6], [2], [LH-MIDDLE], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
-		  [7], [2], [RH-THUMB], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
-		  [8], [2], [RH-INDEX], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
-		  [9], [3], [RH-MIDDLE], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
-		  [10], [3], [LH-THUMB], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
-		  [11], [3], [LH-INDEX], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
-		  [12], [3], [LH-MIDDLE], [X], [X], [X], [X], [X], [X], [X], [X], [X], [X],
+		  [1], [1], [RH-THUMB], [F], [F], [F], [F], [F], [F], [F], [F], [F], [F],
+		  [2], [1], [RH-INDEX], [F], [F], [F], [F], [F], [F], [F], [F], [F], [F],
+		  [3], [1], [RH-MIDDLE], [F], [F], [F], [F], [F], [F], [F], [F], [F], [F],
+		  [4], [1], [LH-THUMB], [F], [F], [F], [F], [F], [F], [F], [F], [F], [F],
+		  [5], [2], [LH-INDEX], [F], [F], [F], [F], [F], [F], [F], [F], [F], [F],
+		  [6], [2], [LH-MIDDLE], [F], [F], [F], [F], [F], [F], [F], [F], [F], [F],
+		  [7], [2], [RH-THUMB], [F], [F], [F], [F], [F], [F], [F], [F], [F], [F],
+		  [8], [2], [RH-INDEX], [F], [F], [F], [F], [F], [F], [F], [F], [F], [F],
+		  [9], [3], [RH-MIDDLE], [F], [F], [F], [F], [F], [F], [F], [F], [F], [F],
+		  [10], [3], [LH-THUMB], [F], [F], [F], [F], [F], [F], [F], [F], [F], [F],
+		  [11], [3], [LH-INDEX], [F], [F], [F], [F], [F], [F], [F], [F], [F], [F],
+		  [12], [3], [LH-MIDDLE], [F], [F], [F], [F], [F], [F], [F], [F], [F], [F],
 		  
 		  table.hline(stroke: 0.5pt),
 		),
@@ -281,5 +283,58 @@ This section details the empirical findings derived from the scenario evaluation
   == Settings evidences
   
   To provide qualitative evidence of the experimental setup, this section includes visual documentation of the PAI fabrication process and the subsequent interaction with the capture device. These artifacts represent the settings used during the trials, illustrating the physical fidelity of the synthetic ridge patterns and the diverse materials employed to challenge the system's liveness detection capabilities.
+    
+  #grid(
+  	columns: (1fr, 1fr),
+  	gutter: 5pt,
+  	figure(
+  		image("images/1_RHT.png", width: 90%),
+  		caption: "Subject 1 RH-THUMB enroll",
+	),
+	figure(
+  		image("images/1_RHI.png", width: 90%),
+  		caption: "Subject 1 RH-INDEX enroll",
+	),
+	figure(
+  		image("images/1_RHM.png", width: 90%),
+  		caption: "Subject 1 RH-MIDDLE enroll",
+	),
+	figure(
+  		image("images/1_LHT.png", width: 90%),
+  		caption: "Subject 1 LH-THUMB enroll",
+	),
+	figure(
+  		image("images/2_LHI.png", width: 90%),
+  		caption: "Subject 2 LH-INDEX enroll",
+	),
+	figure(
+  		image("images/2_LHM.png", width: 90%),
+  		caption: "Subject 2 LH-MIDDLE enroll",
+	),
+	figure(
+  		image("images/2_RHT.png", width: 90%),
+  		caption: "Subject 2 RH-THUMB enroll",
+	),
+	figure(
+  		image("images/2_RHI.png", width: 90%),
+  		caption: "Subject 2 RH-INDEX enroll",
+	),
+	figure(
+  		image("images/3_RHM.png", width: 90%),
+  		caption: "Subject 3 RH-MIDDLE enroll",
+	),
+	figure(
+  		image("images/3_LHT.png", width: 90%),
+  		caption: "Subject 3 LH-THUMB enroll",
+	),
+	figure(
+  		image("images/3_LHI.png", width: 90%),
+  		caption: "Subject 3 LH-INDEX enroll",
+	),
+	figure(
+  		image("images/3_LHM.png", width: 90%),
+  		caption: "Subject 3 LH-MIDDLE enroll",
+	),
+  )
   
 = Conclusions and Lessons Learned
