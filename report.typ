@@ -142,9 +142,9 @@ This section details the empirical findings derived from the scenario evaluation
 		  inset: 10pt,
 		  align: horizon,
 		  [*Subject Nº*], [*Age Range*], [*Gender*], [*Tech. relation*], [*Occupation*], [*Computer usage*],
-		  [1], [23-24], [Male], [Exceptional], [Student & Professional], [High],
-		  [2], [25-26], [Male], [Exceptional], [Student], [High],
-		  [3], [20-21], [Male], [Exceptional], [Student], [High],
+		  [1], [23-24], [Male], [Exceptional], [Student], [High],
+		  [2], [20-21], [Male], [Exceptional], [Student], [High],
+		  [3], [25-26], [Male], [Exceptional], [Student & Professional], [High],
 		  
 		  table.hline(stroke: 0.5pt),
 		),
