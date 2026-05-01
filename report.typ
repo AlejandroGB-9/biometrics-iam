@@ -225,14 +225,14 @@ This section details the empirical findings derived from the scenario evaluation
 	) <table-results-pd>
   
   === Trials via Gelatine
-  //TODO + PENDING
+  //PENDING
   #figure(
   	table(
 		  columns: (auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto),
 		  inset: 5pt,
 		  align: center,
 		  [*Trial*], [*Crew*], [*Subject*], [*A1*], [*A2*], [*A3*], [*A4*], [*A5*], [*A6*], [*A7*], [*A8*], [*A9*], [*A10*],
-		  [1], [1], [RH-THUMB], [F], [F], [F], [F], [F], [F], [F], [F], [F], [F],
+		  [1], [1], [RH-THUMB], [F], [P], [F], [F], [F], [F], [F], [F], [F], [F], //It detects the fake fingerprint
 		  [2], [1], [RH-INDEX], [F], [F], [F], [F], [F], [F], [F], [F], [F], [F],
 		  [3], [1], [RH-MIDDLE], [F], [F], [F], [F], [F], [F], [F], [F], [F], [F],
 		  [4], [1], [LH-THUMB], [F], [F], [F], [F], [F], [F], [F], [F], [F], [F],
@@ -251,14 +251,14 @@ This section details the empirical findings derived from the scenario evaluation
 	) <table-results-gel>
   
   === Trials via Liquid Silicone
-  //TODO + PENDING
+  //PENDING
   #figure(
   	table(
 		  columns: (auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto),
 		  inset: 5pt,
 		  align: center,
 		  [*Trial*], [*Crew*], [*Subject*], [*A1*], [*A2*], [*A3*], [*A4*], [*A5*], [*A6*], [*A7*], [*A8*], [*A9*], [*A10*],
-		  [1], [1], [RH-THUMB], [F], [F], [F], [F], [F], [F], [F], [F], [F], [F],
+		  [1], [1], [RH-THUMB], [F], [F], [F], [F], [F], [F], [F], [F], [F], [F], //None recognized MAX ATTEMPTS reached in all
 		  [2], [1], [RH-INDEX], [F], [F], [F], [F], [F], [F], [F], [F], [F], [F],
 		  [3], [1], [RH-MIDDLE], [F], [F], [F], [F], [F], [F], [F], [F], [F], [F],
 		  [4], [1], [LH-THUMB], [F], [F], [F], [F], [F], [F], [F], [F], [F], [F],
@@ -277,12 +277,16 @@ This section details the empirical findings derived from the scenario evaluation
 	) <table-results-ls>
 	
   === Results Analysis
-  
-  Pending
+
+  This section provides a comparative synthesis of the empirical data obtained across the 360 discrete attempts performed during the evaluation. The objective is to characterize the adversarial resilience of the Touch ID sensor by analyzing the interaction between material dielectric properties and the system's liveness detection algorithms.
+
+  The data indicates a near-absolute failure rate for the majority of the PAIs. Specifically, artifacts constructed from *Play-Doh* and *Liquid Silicone* exhibited a 0% success rate, failing to be recognized as viable biometric traits in any instance. In these trials, the system reached the defined `MAX_ATTEMPTS` threshold of three for every trial, resulting in a total failure to acquire or match. This failure is attributed to the divergent electrical properties of these materials, while Play-Doh possesses high salinity, its surface texture often lacks the fine ridge definition required for capacitive acquisition, and Liquid Silicone, being naturally insulating, fails to facilitate the necessary electrical discharge without additional conductive enhancement.
+
+  In contrast, *Gelatine* proved to be the most effective PAI, though its overall performance remained statistically insignificant from a security bypass perspective. Out of 120 attempts performed, 12 trials with 10 attempts each, only a single attempt resulted in a "Pass" status, yielding a success rate of approximately 0.83%. While this singular event demonstrates a theoretical vulnerability, the system's internal security logic effectively mitigated the threat. As illustrated in @gelatine-failure-blockedscreen, the Touch ID sensor’s defensive policy is non-binary, after five consecutive unsuccessful attempts, even if one eventually succeeds later, the system enters a lockout state. This state necessitates manual password re-authentication, thereby preventing a persistent brute-force or iterative presentation attack from compromising the device.
   
   == Settings evidences
   
-  To provide qualitative evidence of the experimental setup, this section includes visual documentation of the PAI fabrication process and the subsequent interaction with the capture device. These artifacts represent the settings used during the trials, illustrating the physical fidelity of the synthetic ridge patterns and the diverse materials employed to challenge the system's liveness detection capabilities.
+  To provide qualitative evidence of the experimental setup, this section includes visual documentation of the fabricated PAI and the subsequent interaction with the capture device. These artifacts represent the settings used during the trials, illustrating the physical fidelity of the synthetic ridge patterns and the diverse materials employed to challenge the system's liveness detection capabilities.
     
   #grid(
   	columns: (1fr, 1fr),
@@ -337,4 +341,29 @@ This section details the empirical findings derived from the scenario evaluation
 	),
   )
   
+  #figure(
+	image("images/enrollment-completion.png", width: 50%),
+	caption: "Fingerprint Enrollment Completion",
+  )
+  
+  #figure(
+	image("images/fake-fingerprints.png", width: 70%),
+	caption: "Fake fingerprint molds and subjects",
+  )<all-fingerprints-subjects-molds>
+  
+  #figure(
+	image("images/trial-failure.png", width: 50%),
+	caption: "Gelatine Trial Failure - Blocked Screen",
+  )<gelatine-failure-blockedscreen>
+  
 = Conclusions and Lessons Learned
+
+The systematic evaluation of the MacBook Air M2’s biometric subsystem reveals a high degree of robustness against physical PAs. The integration of high-resolution capacitive sensing with the hardware-level policies of the Secure Enclave establishes an impressive barrier against common synthetic artifacts.
+
+Several key conclusions can be drawn from this study:
+
+- *Material-Sensor Synergy:* The effectiveness of a PAI is not solely dependent on morphological fidelity (the ridge-valley pattern) but is critically governed by the dielectric interaction with the sensor. The failure of Play-Doh and Liquid Silicone underscores that without mimicking the specific conductivity and moisture levels of human skin, physical replicas are readily discarded by capacitive architectures.
+- *System-Level Defense-in-Depth:* The evaluation highlights that biometric security is a multi-layered discipline. While the sensor performs the initial liveness detection, the Secure Enclave's immutable lockout policy serves as a secondary fail-safe. This ensures that even "lucky" matches from poor-quality artifacts, such as the 0.83% success rate observed with gelatine, do not result in a total system compromise.
+- *Acquisition Vulnerabilities:* The primary lesson learned is the complexity of collaborative attacks. Even with the voluntary cooperation of the subject and high-fidelity materials like Siligum, creating a PAI that consistently bypasses modern liveness detection is an exacting process prone to failure.
+
+In conclusion, while fingerprints remain a highly convenient and unique identifier, their security is significantly enhanced by the transition from simple image-matching to complex physical-interaction analysis.
