@@ -71,19 +71,17 @@ The assessment of biometric robustness within this research is conducted through
   
   To maintain granularity, this evaluation adopts a hierarchical organizational structure. This research utilizes a path that prioritizes the interaction between the diverse array of attack settings and the individual subject:
  
- //TODO: Make own diagram
   #figure(
 	  image("images/overall-view.png", width: 27%),
 	  caption: "Evaluation elements hierarchical relantionship",
 	)
   
-  A *TEST* represents the global evaluation of a single biometric modality (fingerprint) on a specific hardware interface. Within each test, multiple *SETTINGS* are developed—encompassing both bona fide (legitimate) presentations and PAIs constructed from varying synthetic materials. For each setting, a cohort of *SUBJECTS* is established. Each subject is then evaluated through a series of *TRIALS* composed of individual *ATTEMPTS*. This multi-layered approach allows for the isolation of variables such as skin condition, material conductivity, and sensor sensitivity.
+  A *TEST* represents the global evaluation of a single biometric modality (fingerprint) on a specific hardware interface. Within each test, multiple *SETTINGS* are developed, encompassing both bona fide (legitimate) presentations and PAIs constructed from varying synthetic materials. For each setting, a cohort of *SUBJECTS* is established. Each subject is then evaluated through a series of *TRIALS* composed of individual *ATTEMPTS*. This multi-layered approach allows for the isolation of variables such as skin condition, material conductivity, and sensor sensitivity.
   
   == TEST-level Process
   
   The TEST level serves as the experimental container for evaluating the robustness of the biometric system against unauthorized access. The objective is to characterize the behavior of Touch ID sensor when presented with both legitimate traits and fraudulent artifacts.
   
-  //TODO: Make own diagram
   #figure(
 	  image("images/test-level.png", width: 80%),
 	  caption: "TEST-level process flowchart",
@@ -95,7 +93,6 @@ The assessment of biometric robustness within this research is conducted through
   
   The SUBJECT level focuses on the enrollment and characterization of the individuals participating in the evaluation. This process is bifurcated into two distinct phases, enrollment and fake fingerprint data collection.
   
-  //TODO: Make own diagram
   #figure(
 	  image("images/subject-level.png", width: 80%),
 	  caption: "SUBJECT-level process flowchart",
@@ -110,7 +107,6 @@ The assessment of biometric robustness within this research is conducted through
   1. *MAX_ATTEMPTS*: A threshold of $N$ attempts allowed per trial, where $N$ equals 3.
   2. *Waiting Time*: A mandatory interval between attempts to allow the capacitive sensor to reset its electrical state.
   
-  //TODO: Make own diagram
   #figure(
 	  image("images/trials-level.png", width: 80%),
 	  caption: "TRIAL-level process flowchart",
@@ -283,6 +279,44 @@ This section details the empirical findings derived from the scenario evaluation
   The data indicates a near-absolute failure rate for the majority of the PAIs. Specifically, artifacts constructed from *Play-Doh* and *Liquid Silicone* exhibited a 0% success rate, failing to be recognized as viable biometric traits in any instance. In these trials, the system reached the defined `MAX_ATTEMPTS` threshold of three for every trial, resulting in a total failure to acquire or match. This failure is attributed to the divergent electrical properties of these materials, while Play-Doh possesses high salinity, its surface texture often lacks the fine ridge definition required for capacitive acquisition, and Liquid Silicone, being naturally insulating, fails to facilitate the necessary electrical discharge without additional conductive enhancement.
 
   In contrast, *Gelatine* proved to be the most effective PAI, though its overall performance remained statistically insignificant from a security bypass perspective. Out of 120 attempts performed, 12 trials with 10 attempts each, only a single attempt resulted in a "Pass" status, yielding a success rate of approximately 0.83%. While this singular event demonstrates a theoretical vulnerability, the system's internal security logic effectively mitigated the threat. As illustrated in @gelatine-failure-blockedscreen, the Touch ID sensor’s defensive policy is non-binary, after five consecutive unsuccessful attempts, even if one eventually succeeds later, the system enters a lockout state. This state necessitates manual password re-authentication, thereby preventing a persistent brute-force or iterative presentation attack from compromising the device.
+  
+  == Temporal Analysis of Experimental Procedures
+
+The feasibility and scalability of PAs are often evaluated through the metric of temporal overhead. This section delineates the time investment required for the fabrication of PAIs, subject enrollment, and the execution of the trial-level process. By quantifying the time-to-artifact, we can better understand the cost associated with various adversarial strategies against capacitive biometric systems.
+
+=== PAI Fabrication and Processing Latency
+
+The fabrication process varied significantly depending on the material’s chemical properties and required curing times. To optimize efficiency, the research crew (3 members) operated in a parallelized manner during the initial molding phase.
+
+#figure(
+  table(
+    columns: (1fr, 1fr, 2fr),
+    inset: 10pt,
+    align: horizon,
+    [*Process Phase*], [*Duration*], [*Operational Context*],
+    [Siligum Moulding], [30 min], [Simultaneous fabrication by the 3 member crew for all subjects.],
+    [Play-Doh Artifacts], [40 sec], [Rapid modeling; approx. 10s per artifact for 12 total PAIs.],
+    [Gelatine Preparation], [38 min 20 sec], [Includes 20m hydration, 3m thermal prep, 5m synthesis, 20s casting, and 10m refrigeration.],
+    [Liquid Silicone], [24 h 0 m 20 s], [Rapid casting (20s) followed by a mandatory 24-hour polymerization and curing period.],
+    
+    table.hline(stroke: 0.5pt),
+  ),
+  caption: [Temporal Requirements for Material Preparation and PAI Synthesis],
+) <table-temporal-materials>
+
+=== Enrollment and Trial Execution Metrics
+
+The interaction with the MacBook Air Touch ID sensor involved two distinct phases: the establishment of a baseline through enrollment and the high-frequency submission of PAIs during trials.
+
+- *Biometric Enrollment:* Each digit required a 20 second acquisition window to map the capacitive ridge detail. With a total of 12 fingerprints (4 digits per subject across 3 subjects), the total enrollment time was calculated at $240$ seconds ($4$ minutes).
+- *Trial Execution:* The evaluation encompassed 360 discrete attempts (120 attempts per material category). Given an operational latency of 2 to 5 seconds per attempt, accounting for the capacitive sensor's reset time, the active testing phase for the 360 attempts required approximately 21 minutes of continuous interaction.
+
+=== Cumulative Investigative Time
+
+The total temporal investment for this investigation is bifurcated into *Active Labor Time* and *Total Elapsed Latency*.
+
+1. *Active Researcher Labor:* Excluding the passive curing time of the silicone, the total active time spent on mold creation, PAI synthesis, enrollment, and testing was approximately *1 hour and 34 minutes*.
+2. *Total Project Duration:* When accounting for the 24 hour curing requirement of the liquid silicone artifacts, the total elapsed time from the initiation of molding to the conclusion of the 360 attempts was approximately *25 hours and 34 minutes*.
   
   == Settings evidences
   
