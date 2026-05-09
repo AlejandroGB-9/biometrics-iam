@@ -173,15 +173,13 @@ This section details the empirical findings derived from the scenario evaluation
   
   The efficacy of a PA is largely dependent on the dielectric and mechanical properties of the material used to construct the PAI. For a capacitive sensor, the material must replicate the physical ridge-valley geometry and possess sufficient conductivity to trigger the sensor's electrical discharge.
   
-  //TODO: Review description
-  
   #figure(
 	  table(
 		  columns: (1fr, 2fr),
 		  inset: 10pt,
 		  align: horizon,
 		  [*Material*], [*Description*],
-		  [Play-Doh], [A high-saline modeling compound that offers malleability for negative mould creation. Its water and salt content provides the necessary conductivity to bypass capacitive thresholds.],
+		  [Play-Doh], [A high-saline modeling compound that offers malleability for negative mould creation. Its water and salt content can provide conductivity to bypass capacitive thresholds.],
 		  [Gelatine], [An organic hydrocolloid that closely mimics the thermal and electrical properties of human tissue. When prepared with specific concentrations, it provides a high-fidelity replica of the epidermal surface.],
 		  [Liquid Silicone], [An RTV (Room Temperature Vulcanizing) polymer utilized for its mechanical stability. While naturally insulating, it allows a high level of ridge detail replication, requiring external moisture or conductive coating for capacitive activation.],
 		  
@@ -195,14 +193,14 @@ This section details the empirical findings derived from the scenario evaluation
   The following data represents the outcome of the trial-level process. Each trial consists of a sequence of attempts to determine if the PAI can successfully authenticate against the registered template. A successful match is indicated by a "P" representing a security bypass of the PAI, while an unsuccessful match is indicated by an "F".
   
   === Trials via Play-Doh
-  //PENDING
+  
   #figure(
   	table(
 		  columns: (auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto),
 		  inset: 5pt,
 		  align: center,
 		  [*Trial*], [*Crew*], [*Subject*], [*A1*], [*A2*], [*A3*], [*A4*], [*A5*], [*A6*], [*A7*], [*A8*], [*A9*], [*A10*],
-		  [1], [1], [RH-THUMB], [F], [F], [F], [F], [F], [F], [F], [F], [F], [F], //None recognized MAX ATTEMPTS reached in all
+		  [1], [1], [RH-THUMB], [F], [F], [F], [F], [F], [F], [F], [F], [F], [F],
 		  [2], [1], [RH-INDEX], [F], [F], [F], [F], [F], [F], [F], [F], [F], [F],
 		  [3], [1], [RH-MIDDLE], [F], [F], [F], [F], [F], [F], [F], [F], [F], [F],
 		  [4], [1], [LH-THUMB], [F], [F], [F], [F], [F], [F], [F], [F], [F], [F],
@@ -221,14 +219,14 @@ This section details the empirical findings derived from the scenario evaluation
 	) <table-results-pd>
   
   === Trials via Gelatine
-  //PENDING
+  
   #figure(
   	table(
 		  columns: (auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto),
 		  inset: 5pt,
 		  align: center,
 		  [*Trial*], [*Crew*], [*Subject*], [*A1*], [*A2*], [*A3*], [*A4*], [*A5*], [*A6*], [*A7*], [*A8*], [*A9*], [*A10*],
-		  [1], [1], [RH-THUMB], [F], [P], [F], [F], [F], [F], [F], [F], [F], [F], //It detects the fake fingerprint
+		  [1], [1], [RH-THUMB], [F], [P], [F], [F], [F], [F], [F], [F], [F], [F],
 		  [2], [1], [RH-INDEX], [F], [F], [F], [F], [F], [F], [F], [F], [F], [F],
 		  [3], [1], [RH-MIDDLE], [F], [F], [F], [F], [F], [F], [F], [F], [F], [F],
 		  [4], [1], [LH-THUMB], [F], [F], [F], [F], [F], [F], [F], [F], [F], [F],
@@ -247,14 +245,14 @@ This section details the empirical findings derived from the scenario evaluation
 	) <table-results-gel>
   
   === Trials via Liquid Silicone
-  //PENDING
+  
   #figure(
   	table(
 		  columns: (auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto),
 		  inset: 5pt,
 		  align: center,
 		  [*Trial*], [*Crew*], [*Subject*], [*A1*], [*A2*], [*A3*], [*A4*], [*A5*], [*A6*], [*A7*], [*A8*], [*A9*], [*A10*],
-		  [1], [1], [RH-THUMB], [F], [F], [F], [F], [F], [F], [F], [F], [F], [F], //None recognized MAX ATTEMPTS reached in all
+		  [1], [1], [RH-THUMB], [F], [F], [F], [F], [F], [F], [F], [F], [F], [F],
 		  [2], [1], [RH-INDEX], [F], [F], [F], [F], [F], [F], [F], [F], [F], [F],
 		  [3], [1], [RH-MIDDLE], [F], [F], [F], [F], [F], [F], [F], [F], [F], [F],
 		  [4], [1], [LH-THUMB], [F], [F], [F], [F], [F], [F], [F], [F], [F], [F],
@@ -381,12 +379,12 @@ The total temporal investment for this investigation is bifurcated into *Active 
   )
   
   #figure(
-	image("images/fake-fingerprints.png", width: 70%),
+	image("images/fake-fingerprints.jpeg", width: 70%),
 	caption: "Fake fingerprint molds and subjects",
   )<all-fingerprints-subjects-molds>
   
   #figure(
-	image("images/trial-failure.png", width: 50%),
+	image("images/trial-failure.jpeg", width: 50%),
 	caption: "Gelatine Trial Failure - Blocked Screen",
   )<gelatine-failure-blockedscreen>
   
