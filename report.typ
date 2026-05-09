@@ -384,16 +384,6 @@ The total temporal investment for this investigation is bifurcated into *Active 
 	image("images/fake-fingerprints.png", width: 70%),
 	caption: "Fake fingerprint molds and subjects",
   )<all-fingerprints-subjects-molds>
-
-  #figure(
-        image("images/fake-fingerprints-2.jpeg", width: 50%),
-        caption: "Fake fingerprint molds and subjects 2",
-  )<all-fingerprints-subjects-molds-2>
-
-  #figure(
-        image("images/fake-fingerprints-3.jpg", width: 50%),
-        caption: "Fake fingerprint molds and subjects 3",
-  )<all-fingerprints-subjects-molds-3>
   
   #figure(
 	image("images/trial-failure.png", width: 50%),
